@@ -1,0 +1,38 @@
+{
+  "title": "Medvode Air Quality",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configure Medvode Air Quality",
+        "description": "Select how often to poll the Medvode API and how much history to import into long-term statistics.",
+        "data": {
+          "scan_interval": "Scan interval (seconds)",
+          "history_days": "History to download on setup (days)"
+        },
+        "data_description": {
+          "scan_interval": "Polls are aligned to 35 minutes past the hour, when new hourly values are published. 3600 = once per hour.",
+          "history_days": "How many past days of hourly values to download into the sensors' history when the integration is set up (and again if you raise this value). 0 disables it."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Medvode Air Quality is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "user": {
+        "title": "Medvode Air Quality options",
+        "description": "Adjust the polling interval and how much history to import into statistics.",
+        "data": {
+          "scan_interval": "Scan interval (seconds)",
+          "history_days": "History to download on setup (days)"
+        },
+        "data_description": {
+          "scan_interval": "Polls are aligned to 35 minutes past the hour, when new hourly values are published. 3600 = once per hour.",
+          "history_days": "How many past days of hourly values to download into the sensors' history when the integration is set up (and again if you raise this value). 0 disables it."
+        }
+      }
+    }
+  }
+}
