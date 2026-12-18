@@ -1,0 +1,144 @@
+{
+  "title": "Kakovost zraka Medvode",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nastavitev Kakovost zraka Medvode",
+        "description": "Izberite, kako pogosto naj se preverja API Občine Medvode in koliko zgodovine naj se prenese.",
+        "data": {
+          "scan_interval": "Interval preverjanja (sekunde)",
+          "history_days": "Zgodovina za prenos ob nastavitvi (dni)"
+        },
+        "data_description": {
+          "scan_interval": "Preverjanja so poravnana na 35 minut čez polno uro, ko so objavljene nove urne vrednosti. 3600 = enkrat na uro.",
+          "history_days": "Koliko preteklih dni urnih vrednosti naj se ob nastavitvi prenese v zgodovino senzorjev (in znova, če vrednost povečate). 0 to izklopi."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Kakovost zraka Medvode je že nastavljena."
+    }
+  },
+  "options": {
+    "step": {
+      "user": {
+        "title": "Možnosti Kakovost zraka Medvode",
+        "description": "Spremenite interval preverjanja in koliko zgodovine naj se prenese.",
+        "data": {
+          "scan_interval": "Interval preverjanja (sekunde)",
+          "history_days": "Zgodovina za prenos ob nastavitvi (dni)"
+        },
+        "data_description": {
+          "scan_interval": "Preverjanja so poravnana na 35 minut čez polno uro, ko so objavljene nove urne vrednosti. 3600 = enkrat na uro.",
+          "history_days": "Koliko preteklih dni urnih vrednosti naj se ob nastavitvi prenese v zgodovino senzorjev (in znova, če vrednost povečate). 0 to izklopi."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pm10": {
+        "name": "PM10"
+      },
+      "pm25": {
+        "name": "PM2,5"
+      },
+      "benzen": {
+        "name": "Benzen"
+      },
+      "toulen": {
+        "name": "Toluen"
+      },
+      "etil_benzen": {
+        "name": "Etilbenzen"
+      },
+      "mp_ksilen": {
+        "name": "m,p-ksilen"
+      },
+      "o_ksilen": {
+        "name": "o-ksilen"
+      },
+      "hitrost_vetra": {
+        "name": "Hitrost vetra"
+      },
+      "smer_vetra": {
+        "name": "Smer vetra"
+      },
+      "eaqi": {
+        "name": "Indeks kakovosti zraka",
+        "state": {
+          "good": "Dobra",
+          "fair": "Sprejemljiva",
+          "moderate": "Zmerna",
+          "poor": "Slaba",
+          "very_poor": "Zelo slaba",
+          "extremely_poor": "Izjemno slaba"
+        },
+        "state_attributes": {
+          "dominant_pollutant": {
+            "name": "Prevladujoče onesnaževalo",
+            "state": {
+              "pm25": "PM2,5",
+              "pm10": "PM10"
+            }
+          },
+          "pm25_level": {
+            "name": "Raven PM2,5",
+            "state": {
+              "good": "Dobra",
+              "fair": "Sprejemljiva",
+              "moderate": "Zmerna",
+              "poor": "Slaba",
+              "very_poor": "Zelo slaba",
+              "extremely_poor": "Izjemno slaba"
+            }
+          },
+          "pm10_level": {
+            "name": "Raven PM10",
+            "state": {
+              "good": "Dobra",
+              "fair": "Sprejemljiva",
+              "moderate": "Zmerna",
+              "poor": "Slaba",
+              "very_poor": "Zelo slaba",
+              "extremely_poor": "Izjemno slaba"
+            }
+          }
+        }
+      },
+      "pm25_level": {
+        "name": "Raven PM2,5",
+        "state": {
+          "good": "Dobra",
+          "fair": "Sprejemljiva",
+          "moderate": "Zmerna",
+          "poor": "Slaba",
+          "very_poor": "Zelo slaba",
+          "extremely_poor": "Izjemno slaba"
+        }
+      },
+      "pm10_level": {
+        "name": "Raven PM10",
+        "state": {
+          "good": "Dobra",
+          "fair": "Sprejemljiva",
+          "moderate": "Zmerna",
+          "poor": "Slaba",
+          "very_poor": "Zelo slaba",
+          "extremely_poor": "Izjemno slaba"
+        }
+      },
+      "pm10_24h": {
+        "name": "PM10 24-urno povprečje"
+      },
+      "pm25_24h": {
+        "name": "PM2,5 24-urno povprečje"
+      }
+    },
+    "binary_sensor": {
+      "pm10_limit_exceeded": {
+        "name": "Presežena dnevna mejna vrednost PM10"
+      }
+    }
+  }
+}

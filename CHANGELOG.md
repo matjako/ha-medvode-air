@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+- New: **Air quality index**, **PM2.5 level** and **PM10 level** sensors with the European Air Quality Index band (Good to Extremely poor) and an icon per band.
+- New: **PM10 24-hour average** and **PM2.5 24-hour average** sensors, and a **PM10 daily limit exceeded** binary sensor (EU limit 50 µg/m³).
+- Sensors keep their values through a failed poll, and become unavailable only once the newest value is more than 3 hours old. During a longer outage they now also become unavailable as they should.
+- Sensor names are in English, and in Slovenian when Home Assistant is set to Slovenian. Existing entity IDs do not change.
+
 ## 1.0.0
 
 First public release.

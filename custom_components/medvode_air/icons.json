@@ -1,0 +1,62 @@
+{
+  "entity": {
+    "sensor": {
+      "eaqi": {
+        "default": "mdi:air-filter",
+        "state": {
+          "good": "mdi:emoticon-excited-outline",
+          "fair": "mdi:emoticon-happy-outline",
+          "moderate": "mdi:emoticon-neutral-outline",
+          "poor": "mdi:emoticon-sad-outline",
+          "very_poor": "mdi:emoticon-cry-outline",
+          "extremely_poor": "mdi:emoticon-dead-outline"
+        }
+      },
+      "pm25_level": {
+        "default": "mdi:air-filter",
+        "state": {
+          "good": "mdi:emoticon-excited-outline",
+          "fair": "mdi:emoticon-happy-outline",
+          "moderate": "mdi:emoticon-neutral-outline",
+          "poor": "mdi:emoticon-sad-outline",
+          "very_poor": "mdi:emoticon-cry-outline",
+          "extremely_poor": "mdi:emoticon-dead-outline"
+        }
+      },
+      "pm10_level": {
+        "default": "mdi:air-filter",
+        "state": {
+          "good": "mdi:emoticon-excited-outline",
+          "fair": "mdi:emoticon-happy-outline",
+          "moderate": "mdi:emoticon-neutral-outline",
+          "poor": "mdi:emoticon-sad-outline",
+          "very_poor": "mdi:emoticon-cry-outline",
+          "extremely_poor": "mdi:emoticon-dead-outline"
+        }
+      },
+      "benzen": {
+        "default": "mdi:molecule"
+      },
+      "toulen": {
+        "default": "mdi:molecule"
+      },
+      "etil_benzen": {
+        "default": "mdi:molecule"
+      },
+      "mp_ksilen": {
+        "default": "mdi:molecule"
+      },
+      "o_ksilen": {
+        "default": "mdi:molecule"
+      }
+    },
+    "binary_sensor": {
+      "pm10_limit_exceeded": {
+        "default": "mdi:check-circle-outline",
+        "state": {
+          "on": "mdi:alert-circle-outline"
+        }
+      }
+    }
+  }
+}

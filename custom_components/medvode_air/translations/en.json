@@ -34,5 +34,111 @@
         }
       }
     }
+  },
+  "entity": {
+    "sensor": {
+      "pm10": {
+        "name": "PM10"
+      },
+      "pm25": {
+        "name": "PM2.5"
+      },
+      "benzen": {
+        "name": "Benzene"
+      },
+      "toulen": {
+        "name": "Toluene"
+      },
+      "etil_benzen": {
+        "name": "Ethylbenzene"
+      },
+      "mp_ksilen": {
+        "name": "m,p-Xylene"
+      },
+      "o_ksilen": {
+        "name": "o-Xylene"
+      },
+      "hitrost_vetra": {
+        "name": "Wind speed"
+      },
+      "smer_vetra": {
+        "name": "Wind direction"
+      },
+      "eaqi": {
+        "name": "Air quality index",
+        "state": {
+          "good": "Good",
+          "fair": "Fair",
+          "moderate": "Moderate",
+          "poor": "Poor",
+          "very_poor": "Very poor",
+          "extremely_poor": "Extremely poor"
+        },
+        "state_attributes": {
+          "dominant_pollutant": {
+            "name": "Dominant pollutant",
+            "state": {
+              "pm25": "PM2.5",
+              "pm10": "PM10"
+            }
+          },
+          "pm25_level": {
+            "name": "PM2.5 level",
+            "state": {
+              "good": "Good",
+              "fair": "Fair",
+              "moderate": "Moderate",
+              "poor": "Poor",
+              "very_poor": "Very poor",
+              "extremely_poor": "Extremely poor"
+            }
+          },
+          "pm10_level": {
+            "name": "PM10 level",
+            "state": {
+              "good": "Good",
+              "fair": "Fair",
+              "moderate": "Moderate",
+              "poor": "Poor",
+              "very_poor": "Very poor",
+              "extremely_poor": "Extremely poor"
+            }
+          }
+        }
+      },
+      "pm25_level": {
+        "name": "PM2.5 level",
+        "state": {
+          "good": "Good",
+          "fair": "Fair",
+          "moderate": "Moderate",
+          "poor": "Poor",
+          "very_poor": "Very poor",
+          "extremely_poor": "Extremely poor"
+        }
+      },
+      "pm10_level": {
+        "name": "PM10 level",
+        "state": {
+          "good": "Good",
+          "fair": "Fair",
+          "moderate": "Moderate",
+          "poor": "Poor",
+          "very_poor": "Very poor",
+          "extremely_poor": "Extremely poor"
+        }
+      },
+      "pm10_24h": {
+        "name": "PM10 24-hour average"
+      },
+      "pm25_24h": {
+        "name": "PM2.5 24-hour average"
+      }
+    },
+    "binary_sensor": {
+      "pm10_limit_exceeded": {
+        "name": "PM10 daily limit exceeded"
+      }
+    }
   }
 }

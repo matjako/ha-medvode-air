@@ -17,7 +17,10 @@ This is a community project. It is not made by or affiliated with the Municipali
 - **Accurate hourly statistics**: every hourly value is stored for the hour it was measured, so graphs match the municipality's website hour for hour.
 - **Light on the municipality's server**: after setup each poll downloads only the current day. Polls run at 35 minutes past the hour, shortly after new values are published, and retry twice if the new hour is late.
 - **Fills gaps**: hours missed while Home Assistant was offline are downloaded on the next start.
-- **Honest values**: a sensor becomes unavailable when its newest value is more than 3 hours old, so a stalled station is never shown as current.
+- **European Air Quality Index**: the EAQI band (Good to Extremely poor) for PM2.5, PM10 and overall, with an icon per band, ready for tile cards and automations.
+- **24-hour averages and the EU limit**: rolling 24-hour means of PM10 and PM2.5, and an on/off sensor for the EU daily PM10 limit.
+- **Honest values**: a sensor becomes unavailable when its newest value is more than 3 hours old, so a stalled station is never shown as current. A single failed poll does not hide values that are still recent.
+- **English and Slovenian**: names follow the language of your Home Assistant.
 - Set up in the UI, with diagnostics for bug reports.
 
 ## Installation
@@ -53,19 +56,56 @@ Both can be changed later with **Configure** on the integration, without a resta
 
 ## Sensors
 
+### Measurements
+
 | Sensor | Unit | Notes |
 | --- | --- | --- |
 | PM10 | µg/m³ | device class `pm10` |
 | PM2.5 | µg/m³ | device class `pm25` |
-| Benzen (benzene) | µg/m³ | |
-| Toluen (toluene) | µg/m³ | |
-| Etilbenzen (ethylbenzene) | µg/m³ | |
-| M&P Ksilen (m,p-xylene) | µg/m³ | |
-| O Ksilen (o-xylene) | µg/m³ | |
-| Hitrost vetra (wind speed) | m/s | stays in m/s on metric systems; change it in the entity settings if you prefer |
-| Smer vetra (wind direction) | ° | averaged as an angle in statistics |
+| Benzene | µg/m³ | |
+| Toluene | µg/m³ | |
+| Ethylbenzene | µg/m³ | |
+| m,p-Xylene | µg/m³ | |
+| o-Xylene | µg/m³ | |
+| Wind speed | m/s | stays in m/s on metric systems; change it in the entity settings if you prefer |
+| Wind direction | ° | averaged as an angle in statistics |
 
-Every sensor has a `last_update` attribute with the time of the measurement it shows.
+Each shows the newest hourly value, with a `last_update` attribute for the time it was measured.
+
+### Air quality
+
+| Sensor | What it shows |
+| --- | --- |
+| Air quality index | The worse of the PM2.5 and PM10 bands. Attributes: `dominant_pollutant`, `pm25_level`, `pm10_level`. |
+| PM2.5 level, PM10 level | The [European Air Quality Index](https://airindex.eea.europa.eu/AQI) band of the newest hourly value. |
+| PM10 24-hour average, PM2.5 24-hour average | Mean of the last 24 hourly values; needs at least 18 of them. |
+| PM10 daily limit exceeded | On while the 24-hour PM10 average is above the EU daily limit of 50 µg/m³. The legal limit is for the calendar-day mean; this shows it as it happens. |
+
+The bands use the EEA's 2024 thresholds, in µg/m³:
+
+| Band | PM2.5 | PM10 |
+| --- | --- | --- |
+| Good | 0–5 | 0–15 |
+| Fair | 5–15 | 15–45 |
+| Moderate | 15–50 | 45–120 |
+| Poor | 50–90 | 120–195 |
+| Very poor | 90–140 | 195–270 |
+| Extremely poor | 140+ | 270+ |
+
+An automation example:
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: sensor.medvode_air_quality_station_air_quality_index
+    to: [poor, very_poor, extremely_poor]
+actions:
+  - action: notify.notify
+    data:
+      message: "Air quality in Medvode is {{ trigger.to_state.state | replace('_', ' ') }}. Close the windows."
+```
+
+Entity IDs are made from the names when the integration is first added. If you installed an earlier version, your entity IDs stay as they were.
 
 ## History and statistics
 

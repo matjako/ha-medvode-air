@@ -37,4 +37,4 @@ REQUEST_TIMEOUT = 30  # seconds
 # A sensor becomes unavailable when its newest value is older than this.
 STALE_AFTER = timedelta(hours=3)
 
-PLATFORMS = ["sensor"]
+PLATFORMS = ["binary_sensor", "sensor"]

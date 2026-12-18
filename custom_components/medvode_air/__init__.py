@@ -308,6 +308,11 @@ class MedvodeDataUpdateCoordinator(DataUpdateCoordinator[list[dict]]):
         self._unsub_poll = None
         try:
             await self.async_refresh()
+            if not self.last_update_success:
+                # DataUpdateCoordinator notifies entities only on the first
+                # failure in a row. Notify on every failed poll so entities
+                # re-check whether their (kept) values have become stale.
+                self.async_update_listeners()
         finally:
             next_regular = next_poll_time(dt_util.utcnow(), self._scan_interval)
             if self._latest_hour_missing() and self._retries < MAX_RETRIES:
