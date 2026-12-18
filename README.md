@@ -6,7 +6,7 @@
 
 Brings the air quality measurements of the Municipality of Medvode (Slovenia) into Home Assistant: particulate matter (PM10, PM2.5), BTX gases (benzene, toluene, ethylbenzene, xylenes) and wind.
 
-> **Slovensko:** Integracija za Home Assistant, ki prikazuje meritve kakovosti zraka Občine Medvode (PM10, PM2,5, BTX in veter) kot senzorje, skupaj z urno zgodovino.
+
 
 This is a community project. It is not made by or affiliated with the Municipality of Medvode. The data comes from the public measurements published on [medvode.si](https://medvode.si/objava/1148339).
 
